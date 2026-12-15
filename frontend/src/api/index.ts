@@ -1,10 +1,14 @@
 import axios from 'axios'
 
-// 直接调后端公网 API (Sealos 跨集群反代会被防火墙挡)
-// 后端已配 CORS: allowedOriginPatterns("*") + allowCredentials(true)
-// TODO: 以后后端重建域名会变，这里更新一下即可
+// ===== 运行时读取后端 API 地址 =====
+// 由 Docker entrypoint.sh 启动时生成 /config.js → 挂到 window.__API_BASE_URL__
+// Sealos 前端应用设环境变量 API_BASE_URL, 后端换域名 Redeploy 即可
+// 开发模式 (npm run dev) 没有 config.js, fallback 到空字符串 (走 vite proxy)
+declare global { interface Window { __API_BASE_URL__?: string } }
+const API_BASE_URL = (window.__API_BASE_URL__ || '').replace(/\/$/, '')
+
 const api = axios.create({
-  baseURL: 'https://yzeljhzsyfvz.sealoshzh.site/api',
+  baseURL: API_BASE_URL || '/api',  // 生产用 config.js 的值, 开发用 vite proxy
   timeout: 15000
 })
 
