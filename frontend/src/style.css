@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply antialiased text-slate-800 bg-white;
+    -webkit-tap-highlight-color: transparent;
+  }
+  * {
+    -webkit-touch-callout: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-white bg-brand-600 hover:bg-brand-700 active:scale-[0.98] transition-all shadow-lg shadow-brand-600/30;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-brand-600 bg-brand-50 hover:bg-brand-100 active:scale-[0.98] transition-all;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-slate-100;
+  }
+  .glass {
+    @apply backdrop-blur-xl bg-white/70 border border-white/30;
+  }
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none transition;
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(26, 70, 212, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 隐藏数字输入框箭头 */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

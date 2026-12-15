@@ -1,0 +1,36 @@
+# ============================================================
+# 云途拉新系统后端 - Linux systemd 服务
+# 部署位置: /etc/systemd/system/yuntu-invite.service
+# ============================================================
+[Unit]
+Description=Yuntu Invitation Backend Service
+After=network.target postgresql.service redis.service
+
+[Service]
+Type=simple
+User=yuntu
+Group=yuntu
+WorkingDirectory=/opt/yuntu-invite
+ExecStart=/usr/bin/java -jar \
+    -Xms256m -Xmx512m \
+    -Dspring.profiles.active=prod \
+    -Dspring.datasource.password=${DB_PASSWORD} \
+    -Dspring.data.redis.password=${REDIS_PASSWORD} \
+    -Dinvite.jwt-secret=${JWT_SECRET} \
+    -Dinvite.invite-base-url=https://invite.yuntu.com \
+    /opt/yuntu-invite/yuntu-invite.jar
+ExecStop=/bin/kill -SIGTERM $MAINPID
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+
+# 环境变量文件
+EnvironmentFile=/opt/yuntu-invite/.env
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=yuntu-invite
+
+[Install]
+WantedBy=multi-user.target

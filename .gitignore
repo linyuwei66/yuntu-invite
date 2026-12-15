@@ -1,0 +1,28 @@
+# Maven
+backend/target/
+backend/*.jar
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 构建产物
+deploy/dist/
+deploy/_stage/
+deploy/*.tar.gz
+deploy/*.zip
+deploy/yuntu-deploy.tar.gz
+
+# 本地脚本缓存
+*.log
+.env
+.env.local

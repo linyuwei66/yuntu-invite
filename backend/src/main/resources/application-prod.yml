@@ -1,0 +1,36 @@
+# 生产环境配置（Zeabur / 自建服务器通用）
+# 所有敏感信息通过环境变量注入，不硬编码
+spring:
+  datasource:
+    # 完整 JDBC URL 可直接覆盖，或分别用 DB_HOST/DB_PORT/DB_NAME 等
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:yuntu}?currentSchema=invite&stringtype=unspecified}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 10000
+      idle-timeout: 600000
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DB:0}
+      timeout: 3000ms
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+invite:
+  # Zeabur 会给前端分配一个 https 域名，把这里换成你的前端域名即可
+  invite-base-url: ${INVITE_BASE_URL:https://your-frontend.zeabur.app}
+  jwt-secret: ${JWT_SECRET:please-change-me-in-prod-xxxxxx}
+  jwt-expire-hours: 24
+
+logging:
+  level:
+    root: info
+    com.yuntu.invite: info
