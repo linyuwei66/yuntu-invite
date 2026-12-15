@@ -3,7 +3,8 @@
 spring:
   datasource:
     # 完整 JDBC URL 可直接覆盖，或分别用 DB_HOST/DB_PORT/DB_NAME 等
-    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:yuntu}?currentSchema=invite&stringtype=unspecified}
+    # forceTimestampTZToLocal=true 让 TIMESTAMPTZ 自动映射到 Java LocalDateTime (PG 42.6+ 支持)
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:yuntu}?currentSchema=invite&stringtype=unspecified&forceTimestampTZToLocal=true}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
