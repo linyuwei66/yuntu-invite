@@ -20,7 +20,18 @@ public class JwtUtil {
     private long expireHours;
 
     private SecretKey key() {
-        return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        byte[] bytes = secret.getBytes(StandardCharsets.UTF_8);
+        // jjwt 0.12 强制 HS256 密钥 >= 256 bit = 32 字节，不够自动补齐
+        if (bytes.length < 32) {
+            byte[] padded = new byte[32];
+            System.arraycopy(bytes, 0, padded, 0, bytes.length);
+            // 重复原始密钥填满剩余字节，保持确定性
+            for (int i = bytes.length; i < 32; i++) {
+                padded[i] = bytes[i % bytes.length];
+            }
+            bytes = padded;
+        }
+        return Keys.hmacShaKeyFor(bytes);
     }
 
     public String generate(long userId, String username) {
