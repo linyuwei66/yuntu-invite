@@ -1,6 +1,7 @@
 package com.yuntu.invite.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.yuntu.invite.common.BizException;
 import com.yuntu.invite.entity.Inviter;
 import com.yuntu.invite.entity.InviteRecord;
 import com.yuntu.invite.entity.Settlement;
@@ -73,8 +74,8 @@ public class SettlementService {
         LocalDateTime weekStartTs = weekStart.atStartOfDay();
         List<InviteRecord> records = inviteRecordMapper.selectList(
                 new LambdaQueryWrapper<InviteRecord>()
-                        .eq(InviteRecord::getStatus, 1)  // 已匹配待结算
-                        .lt(InviteRecord::getMatched ? weekStartTs : weekStartTs, weekStartTs)  // 防御
+                        .eq(InviteRecord::getStatus, 1)   // 已匹配待结算
+                        .le(InviteRecord::getMatched, true)
                         .le(InviteRecord::getUpdatedAt, weekStartTs));
 
         if (records.isEmpty()) {
