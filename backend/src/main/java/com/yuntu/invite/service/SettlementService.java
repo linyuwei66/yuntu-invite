@@ -20,6 +20,7 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -71,7 +72,7 @@ public class SettlementService {
         }
 
         // 取本周一0点前已匹配但未结算的记录
-        OffsetDateTime weekStartTs = weekStart.atStartOfDay();
+        OffsetDateTime weekStartTs = weekStart.atStartOfDay().atOffset(ZoneOffset.UTC);
         List<InviteRecord> records = inviteRecordMapper.selectList(
                 new LambdaQueryWrapper<InviteRecord>()
                         .eq(InviteRecord::getStatus, 1)   // 已匹配待结算

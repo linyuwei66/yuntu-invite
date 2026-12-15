@@ -21,6 +21,7 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -103,7 +104,7 @@ public class InviterService {
 
         // 本周（周一00:00起）
         LocalDate weekStart = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-        OffsetDateTime weekStartTs = weekStart.atStartOfDay();
+        OffsetDateTime weekStartTs = weekStart.atStartOfDay().atOffset(ZoneOffset.UTC);
 
         // 本周已匹配数量和金额
         List<InviteRecord> weekRecords = inviteRecordMapper.selectList(

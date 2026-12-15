@@ -6,7 +6,7 @@ import com.yuntu.invite.service.AppUserMirrorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
 
@@ -27,7 +27,7 @@ public class AppSyncController {
         String phone = (String) body.get("phone");
         String appUserId = (String) body.get("appUserId");
         String registeredAtStr = (String) body.get("registeredAt");
-        LocalDateTime registeredAt = registeredAtStr != null ? LocalDateTime.parse(registeredAtStr) : null;
+        OffsetDateTime registeredAt = registeredAtStr != null ? OffsetDateTime.parse(registeredAtStr) : null;
         mirrorService.syncRegisteredUser(phone, appUserId, registeredAt);
         return R.ok();
     }
