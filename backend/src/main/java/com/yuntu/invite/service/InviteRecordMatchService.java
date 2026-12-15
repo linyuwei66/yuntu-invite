@@ -25,7 +25,7 @@ public class InviteRecordMatchService {
     private BigDecimal rewardPerPerson;
 
     public int doMatch() {
-        List<InviteRecord> matched = inviteRecordMapper.batchMatchAppRegistered(rewardPerPerson);
+        List<InviteRecord> matched = inviteRecordMapper.matchAndMarkRegistered(rewardPerPerson);
         return matched == null ? 0 : matched.size();
     }
 }
