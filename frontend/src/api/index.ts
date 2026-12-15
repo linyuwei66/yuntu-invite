@@ -1,7 +1,9 @@
 import axios from 'axios'
 
+// 直接调后端公网 API (Sealos 跨集群反代会被防火墙挡)
+// 后端已配 CORS: allowedOriginPatterns("*") + allowCredentials(true)
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: 'https://vvzlighhuvco.sealoshzh.site/api',
   timeout: 15000
 })
 
