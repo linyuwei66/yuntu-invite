@@ -1,10 +1,10 @@
-package com.yuntu.invite.entity;
+﻿package com.yuntu.invite.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Data
 @TableName("invite.admin_user")
@@ -21,9 +21,9 @@ public class AdminUser {
 
     private String role;
 
-    private LocalDateTime lastLoginAt;
+    private OffsetDateTime lastLoginAt;
 
     private Integer status;
 
-    private LocalDateTime createdAt;
+    private OffsetDateTime createdAt;
 }

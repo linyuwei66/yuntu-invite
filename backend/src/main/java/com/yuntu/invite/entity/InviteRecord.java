@@ -1,11 +1,11 @@
-package com.yuntu.invite.entity;
+﻿package com.yuntu.invite.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Data
 @TableName("invite.invite_record")
@@ -20,11 +20,11 @@ public class InviteRecord {
 
     private String inviteePhone;
 
-    private LocalDateTime preRegisterAt;
+    private OffsetDateTime preRegisterAt;
 
     private Boolean appRegistered;
 
-    private LocalDateTime appRegisterAt;
+    private OffsetDateTime appRegisterAt;
 
     private Boolean matched;
 
@@ -37,7 +37,7 @@ public class InviteRecord {
 
     private String remark;
 
-    private LocalDateTime createdAt;
+    private OffsetDateTime createdAt;
 
-    private LocalDateTime updatedAt;
+    private OffsetDateTime updatedAt;
 }

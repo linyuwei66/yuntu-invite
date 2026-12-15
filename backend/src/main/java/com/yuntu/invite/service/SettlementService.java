@@ -1,4 +1,4 @@
-package com.yuntu.invite.service;
+﻿package com.yuntu.invite.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.yuntu.invite.common.BizException;
@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.temporal.TemporalAdjusters;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -71,7 +71,7 @@ public class SettlementService {
         }
 
         // 取本周一0点前已匹配但未结算的记录
-        LocalDateTime weekStartTs = weekStart.atStartOfDay();
+        OffsetDateTime weekStartTs = weekStart.atStartOfDay();
         List<InviteRecord> records = inviteRecordMapper.selectList(
                 new LambdaQueryWrapper<InviteRecord>()
                         .eq(InviteRecord::getStatus, 1)   // 已匹配待结算
@@ -162,14 +162,14 @@ public class SettlementService {
         if (s.getStatus() != 1) throw new BizException("当前状态不可发放");
 
         s.setStatus(2);
-        s.setPaidAt(LocalDateTime.now());
+        s.setPaidAt(OffsetDateTime.now());
         s.setOperator(operator);
         settlementMapper.updateById(s);
 
         // 更新明细状态
         List<SettlementDetail> details = detailMapper.selectList(
                 new LambdaQueryWrapper<SettlementDetail>().eq(SettlementDetail::getSettlementId, settlementId));
-        LocalDateTime now = LocalDateTime.now();
+        OffsetDateTime now = OffsetDateTime.now();
         for (SettlementDetail d : details) {
             d.setStatus(1);
             d.setPaidAt(now);

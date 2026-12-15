@@ -1,4 +1,4 @@
-package com.yuntu.invite.service;
+﻿package com.yuntu.invite.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.yuntu.invite.common.BizException;
@@ -11,7 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -37,7 +37,7 @@ public class AdminService {
             throw new BizException("密码错误");
         }
         // 更新最后登录时间
-        user.setLastLoginAt(LocalDateTime.now());
+        user.setLastLoginAt(OffsetDateTime.now());
         adminUserMapper.updateById(user);
 
         String token = jwtUtil.generate(user.getId(), user.getUsername());

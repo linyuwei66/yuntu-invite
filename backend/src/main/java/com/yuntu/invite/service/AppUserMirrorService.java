@@ -1,4 +1,4 @@
-package com.yuntu.invite.service;
+﻿package com.yuntu.invite.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.yuntu.invite.entity.AppUserMirror;
@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 /**
@@ -27,15 +27,15 @@ public class AppUserMirrorService {
      * APP注册回调 / 批量同步
      */
     @Transactional
-    public void syncRegisteredUser(String phone, String appUserId, LocalDateTime registeredAt) {
+    public void syncRegisteredUser(String phone, String appUserId, OffsetDateTime registeredAt) {
         AppUserMirror exist = mirrorMapper.selectOne(
                 new LambdaQueryWrapper<AppUserMirror>().eq(AppUserMirror::getPhone, phone));
         if (exist == null) {
             AppUserMirror m = new AppUserMirror();
             m.setPhone(phone);
             m.setAppUserId(appUserId);
-            m.setRegisteredAt(registeredAt != null ? registeredAt : LocalDateTime.now());
-            m.setSyncedAt(LocalDateTime.now());
+            m.setRegisteredAt(registeredAt != null ? registeredAt : OffsetDateTime.now());
+            m.setSyncedAt(OffsetDateTime.now());
             mirrorMapper.insert(m);
             log.info("APP用户镜像新增：phone={}", phone);
         } else {
@@ -48,7 +48,7 @@ public class AppUserMirrorService {
                 exist.setRegisteredAt(registeredAt);
                 needUpdate = true;
             }
-            exist.setSyncedAt(LocalDateTime.now());
+            exist.setSyncedAt(OffsetDateTime.now());
             if (needUpdate) mirrorMapper.updateById(exist);
         }
     }

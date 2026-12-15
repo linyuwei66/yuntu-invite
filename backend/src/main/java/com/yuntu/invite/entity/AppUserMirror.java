@@ -1,10 +1,10 @@
-package com.yuntu.invite.entity;
+﻿package com.yuntu.invite.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Data
 @TableName("invite.app_user_mirror")
@@ -17,7 +17,7 @@ public class AppUserMirror {
 
     private String appUserId;
 
-    private LocalDateTime registeredAt;
+    private OffsetDateTime registeredAt;
 
-    private LocalDateTime syncedAt;
+    private OffsetDateTime syncedAt;
 }

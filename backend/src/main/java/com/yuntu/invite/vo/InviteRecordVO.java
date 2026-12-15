@@ -1,17 +1,17 @@
-package com.yuntu.invite.vo;
+﻿package com.yuntu.invite.vo;
 
 import lombok.Data;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 
 @Data
 public class InviteRecordVO {
 
     private Long id;
     private String inviteePhone;
-    private LocalDateTime preRegisterAt;
+    private OffsetDateTime preRegisterAt;
     private Boolean appRegistered;
-    private LocalDateTime appRegisterAt;
+    private OffsetDateTime appRegisterAt;
     private Boolean matched;
     private BigDecimal rewardAmount;
     /** 0-待匹配 1-已匹配 2-已结算 3-已过期 */

@@ -1,4 +1,4 @@
-package com.yuntu.invite.service;
+﻿package com.yuntu.invite.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.yuntu.invite.common.BizException;
@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -83,7 +83,7 @@ public class InviterService {
         record.setInviteCode(inviter.getInviteCode());
         record.setInviterPhone(inviter.getPhone());
         record.setInviteePhone(dto.getInviteePhone());
-        record.setPreRegisterAt(LocalDateTime.now());
+        record.setPreRegisterAt(OffsetDateTime.now());
         record.setAppRegistered(false);
         record.setMatched(false);
         record.setStatus(0);
@@ -103,7 +103,7 @@ public class InviterService {
 
         // 本周（周一00:00起）
         LocalDate weekStart = LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
-        LocalDateTime weekStartTs = weekStart.atStartOfDay();
+        OffsetDateTime weekStartTs = weekStart.atStartOfDay();
 
         // 本周已匹配数量和金额
         List<InviteRecord> weekRecords = inviteRecordMapper.selectList(
