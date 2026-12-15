@@ -6,7 +6,6 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# ⚠️ 关键：给 packages:write 权限才能推 GHCR
 permissions:
   contents: read
   packages: write
@@ -22,6 +21,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # ====== 先用纯 Maven 编译，让错误 100% 吐出来 ======
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Maven compile (看真实错误)
+        run: |
+          cd backend
+          mvn -B -DskipTests compile 2>&1 | tail -80
+
+      # ====== 编译过了，再 build & push Docker ======
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
@@ -29,7 +42,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # ⚠️ context=backend子目录，file 仍然相对仓库根
       - name: Build & Push backend
         uses: docker/build-push-action@v5
         with:
@@ -51,7 +63,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # ⚠️ context=frontend子目录
       - name: Build & Push frontend
         uses: docker/build-push-action@v5
         with:

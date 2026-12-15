@@ -3,10 +3,8 @@ FROM maven:3.9-eclipse-temurin-17 AS builder
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
-# ⚠️ -e = 打印完整错误堆栈，方便 Actions 定位编译失败
-RUN mvn -B -e -DskipTests clean package
+RUN mvn -B -DskipTests clean package
 
-# 运行层
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 RUN apk add --no-cache tzdata \
