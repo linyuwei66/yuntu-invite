@@ -22,8 +22,8 @@ public class InviteJob {
     @Autowired
     private SettlementService settlementService;
 
-    /** 每 5 分钟匹配 */
-    @Scheduled(cron = "0 */5 * * * ?")
+    /** 每 10 秒匹配一次（开发调试用） */
+    @Scheduled(fixedDelay = 10000)
     public void matchAppRegistered() {
         try {
             int n = matchService.doMatch();
