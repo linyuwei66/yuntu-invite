@@ -1,4 +1,4 @@
-﻿package com.yuntu.invite.vo;
+package com.yuntu.invite.vo;
 
 import lombok.Data;
 import java.math.BigDecimal;

@@ -1,4 +1,4 @@
-﻿package com.yuntu.invite.entity;
+package com.yuntu.invite.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;

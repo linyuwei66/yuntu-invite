@@ -1,4 +1,4 @@
-﻿package com.yuntu.invite.service;
+package com.yuntu.invite.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.yuntu.invite.common.BizException;
