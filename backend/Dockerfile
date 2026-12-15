@@ -1,9 +1,12 @@
 # 后端多阶段构建 Dockerfile
 FROM maven:3.9-eclipse-temurin-17 AS builder
 WORKDIR /app
+# 拷入阿里云镜像 settings.xml
+COPY settings.xml /root/.m2/settings.xml
 COPY pom.xml .
 COPY src ./src
-RUN mvn -B -DskipTests clean package
+# -B 批处理，-U 强制刷新 (镜像源不会 429 了)
+RUN mvn -B -U -DskipTests clean package
 
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
