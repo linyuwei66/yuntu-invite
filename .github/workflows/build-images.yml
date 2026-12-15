@@ -1,7 +1,4 @@
-# ========== GitHub Actions: 自动 build 镜像 → GHCR ==========
-# 位置: .github/workflows/build-images.yml
-# 触发条件: push 到 main 分支
-
+# GitHub Actions: 自动 build Docker 镜像 → GHCR
 name: Build Docker Images
 
 on:
@@ -9,17 +6,18 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# ⚠️ 关键！必须显式给 packages:write 权限，否则 push GHCR 报 denied
+permissions:
+  contents: read
+  packages: write
+
 env:
   REGISTRY: ghcr.io
   IMAGE_NAMESPACE: ${{ github.repository_owner }}
 
 jobs:
-  # 后端镜像
   backend:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,21 +32,16 @@ jobs:
       - name: Build & Push backend
         uses: docker/build-push-action@v5
         with:
-          context: backend
-          file: backend/Dockerfile
+          context: .
+          file: ./backend/Dockerfile
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}/yuntu-backend:latest
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}/yuntu-backend:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  # 前端镜像
   frontend:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -63,11 +56,10 @@ jobs:
       - name: Build & Push frontend
         uses: docker/build-push-action@v5
         with:
-          context: frontend
-          file: frontend/Dockerfile
+          context: .
+          file: ./frontend/Dockerfile
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}/yuntu-frontend:latest
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}/yuntu-frontend:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
