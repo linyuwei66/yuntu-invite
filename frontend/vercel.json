@@ -1,0 +1,19 @@
+# Vercel 前端配置
+# 位置: frontend/vercel.json
+# 告诉 Vercel 用 Dockerfile 构建，监听 80 端口
+
+{
+  "builds": [
+    {
+      "src": "Dockerfile",
+      "use": "@vercel/docker"
+    }
+  ],
+  "routes": [
+    # API 反代: Vercel 上前端通过 Fly.io 后端公网域名反代
+    { "src": "/api/(.*)", "dest": "https://yuntu-backend.fly.dev/api/$1" },
+    # SPA fallback
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "regions": ["hnd1", "sfo1"]
+}
