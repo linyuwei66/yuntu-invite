@@ -5,7 +5,7 @@ server:
 
 spring:
   profiles:
-    active: dev
+    active: ${SPRING_PROFILES_ACTIVE:prod}
   application:
     name: yuntu-invite
   datasource:
